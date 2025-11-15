@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt- BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kratos</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background: #000;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Container com vinheta forte e sombra que some nas bordas */
+        .container {
+            position: relative;
+            padding: 60px; /* espaço pra vinheta */
+            background: radial-gradient(circle, transparent 30%, #000 80%);
+            filter: drop-shadow(0 0 80px #000);
+        }
+
+        img {
+            max-width: 92vw;
+            max-height: 92vh;
+            width: auto;
+            height: auto;
+            display: block;
+            
+            /* Remove qualquer borda branca da própria imagem */
+            border: none;
+            outline: none;
+            
+            /* Sombra bem escura + leve blur pra “desaparecer” nas extremidades */
+            filter: 
+                drop-shadow(0 0 60px #000000)
+                drop-shadow(0 0 120px #000000);
+                
+            /* Efeito extra: máscara suave nas bordas (fade to black) */
+            mask-image: radial-gradient(circle, black 60%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle, black 60%, transparent 100%);
+            
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        img:hover {
+            transform: scale(1.04);
+            filter: 
+                drop-shadow(0 0 90px #000000)
+                drop-shadow(0 0 150px #000000);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://xatimg.com/image/799gUgJ5zG9S.png" alt="Dark">
+    </div>
+</body>
+</html>
